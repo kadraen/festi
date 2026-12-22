@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { API_URL, PaintingApi } from '../painting-api';
 
 @Component({
   imports: [],
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './painting-list.css',
   templateUrl: './painting-list.html',
 })
-export class PaintingList {}
+export class PaintingList {
+  private readonly api = inject(PaintingApi);
+
+  protected readonly apiUrl = API_URL;
+  protected readonly paintings = this.api.list();
+}
