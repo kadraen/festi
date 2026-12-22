@@ -10,5 +10,24 @@ services:
       - .:/app
       - pnpm-store:/pnpm-store
 
+  api:
+    build:
+      context: ./api
+      dockerfile_inline: |
+        FROM node:24-alpine
+        WORKDIR /api
+        COPY package.json package-lock.json op .env.example ./
+        RUN npm ci --no-fund --no-audit --loglevel=error
+        COPY app app
+        COPY database database
+        RUN node op conf:generate \
+         && node op key:generate \
+         && node op migrate \
+         && node op db:seed
+        EXPOSE 8000
+        CMD ["node", "app"]
+    ports:
+      - "8000:8000"
+
 volumes:
   pnpm-store:

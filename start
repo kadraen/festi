@@ -25,8 +25,15 @@ running_port() {
   [ -n "$id" ] && docker port "$id" | head -n 1 | sed 's/.*://'
 }
 
+if [ -z "$(running_port api || true)" ] && in_use 8000; then
+  echo "8000 foglalt (humerlar?)" >&2
+  echo "állítsd le, az api ezen a porton fut" >&2
+  exit 1
+fi
+
 port="$(running_port app || true)"
 [ -n "$port" ] || port="$(free_port "${PORT:-4200}")"
 
 echo "app: http://localhost:$port"
+echo "api: http://localhost:8000/api/paintings"
 PORT="$port" exec docker compose up "$@"
