@@ -1,3 +1,13 @@
+/*
+* File: painting-list.ts
+* Author: Kazi Máté Benjámin
+* Copyright: 2026, Kazi Máté Benjámin
+* Group: Szoft II-E
+* Date: 2026-12-22
+* Github: https://github.com/kadraen/
+* Licenc: MIT
+*/
+
 import { Component, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, max, maxLength, min, required, validate } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';

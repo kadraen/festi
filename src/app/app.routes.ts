@@ -1,3 +1,13 @@
+/*
+* File: app.routes.ts
+* Author: Kazi Máté Benjámin
+* Copyright: 2026, Kazi Máté Benjámin
+* Group: Szoft II-E
+* Date: 2026-12-22
+* Github: https://github.com/kadraen/
+* Licenc: MIT
+*/
+
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
 import { PaintingList } from './painting-list/painting-list';
