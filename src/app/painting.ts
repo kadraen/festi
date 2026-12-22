@@ -6,6 +6,8 @@ export interface Painting {
   medium: string | null;
 }
 
+export type NewPainting = Omit<Painting, 'id'>;
+
 export interface ApiResponse<T> {
   success: boolean;
   data: T;

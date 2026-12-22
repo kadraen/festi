@@ -1,8 +1,87 @@
+@if (message(); as m) {
+  <div class="alert alert-{{ m.type }} alert-dismissible" role="alert">
+    {{ m.text }}
+    <button type="button" class="btn-close" aria-label="Bezárás" (click)="message.set(null)"></button>
+  </div>
+}
+
+@if (formOpen()) {
+  <div class="card shadow-sm mb-4">
+    <div class="card-header">
+      <h2 class="h5 mb-0">Új festmény</h2>
+    </div>
+    <div class="card-body">
+      <form [formRoot]="paintingForm" class="row g-3">
+        <div class="col-md-6">
+          <label for="title" class="form-label">Cím <span class="text-danger">*</span></label>
+          <input
+            id="title"
+            class="form-control"
+            [formField]="paintingForm.title"
+            [class.is-invalid]="paintingForm.title().touched() && paintingForm.title().invalid()"
+          />
+          @if (paintingForm.title().touched()) {
+            @for (error of paintingForm.title().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message }}</div>
+            }
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label for="artist" class="form-label">Festő</label>
+          <input id="artist" class="form-control" [formField]="paintingForm.artist" />
+        </div>
+
+        <div class="col-md-4">
+          <label for="creation_year" class="form-label">Év</label>
+          <input
+            id="creation_year"
+            type="number"
+            step="1"
+            class="form-control"
+            [placeholder]="'pl. ' + currentYear"
+            [formField]="paintingForm.creation_year"
+            [class.is-invalid]="paintingForm.creation_year().touched() && paintingForm.creation_year().invalid()"
+          />
+          @if (paintingForm.creation_year().touched()) {
+            @for (error of paintingForm.creation_year().errors(); track $index) {
+              <div class="invalid-feedback">{{ error.message }}</div>
+            }
+          }
+        </div>
+
+        <div class="col-md-8">
+          <label for="medium" class="form-label">Technika</label>
+          <input id="medium" class="form-control" list="media" [formField]="paintingForm.medium" />
+          <datalist id="media">
+            <option value="olajfestmény"></option>
+            <option value="akvarell"></option>
+            <option value="tempera"></option>
+            <option value="pasztell"></option>
+          </datalist>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-success" [disabled]="paintingForm().submitting()">
+            Mentés
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Mégse</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
 <div class="card shadow-sm">
   <div class="card-header d-flex align-items-center gap-2">
     <h1 class="h4 mb-0 me-auto">Festmények</h1>
     @if (paintings.hasValue()) {
       <span class="badge text-bg-secondary">{{ paintings.value().length }} festmény</span>
+    }
+    @if (!formOpen()) {
+      <button type="button" class="btn btn-primary btn-sm" (click)="openForm()">
+        <i class="bi bi-plus-lg"></i> Új festmény
+      </button>
     }
   </div>
 
